@@ -14,6 +14,19 @@ Direct URLs:
 - https://raw.githubusercontent.com/anya12forger12-max/aviator-crash/apk-release/gp-aviator-release.apk
 - https://raw.githubusercontent.com/anya12forger12-max/aviator-crash/apk-release/gp-aviator-release-v0.1.1.apk
 
+## Install link
+
+The running platform also serves the current release APK with the Android
+package MIME type, so the browser offers the install prompt instead of an
+opaque download:
+
+    <current gateway origin>/download/gp-aviator.apk
+
+The gateway origin is the value in `gateway-url.txt` (a Quick Tunnel URL that
+changes on restart, which is why the raw GitHub links above are the permanent
+ones). The served file is the same signed build as
+`gp-aviator-release-v0.1.1.apk`; verify it against `SHA256SUMS.txt`.
+
 ## Choosing a build
 
 `gp-aviator-release.apk` (version code 7) is the older audit build from branch
