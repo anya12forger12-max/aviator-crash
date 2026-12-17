@@ -4,7 +4,7 @@ Permanent public downloads for the Android builds.
 
 - Debug APK: `gp-aviator-debug.apk`
 - Signed release APK (v7 audit build): `gp-aviator-release.apk`
-- Signed release APK (v0.1.1, current main): `gp-aviator-release-v0.1.1.apk`
+- Signed release APK (v0.1.1 main, versionCode 9): `gp-aviator-release-v0.1.1.apk`
 - SHA-256 checksums: `SHA256SUMS.txt`
 - Current gateway URL: `gateway-url.txt` in this branch
 
@@ -16,16 +16,14 @@ Direct URLs:
 
 ## Choosing a build
 
-`gp-aviator-release.apk` (version code 7) is the audit build from branch
-`fix/audit-findings` at `de8846f`. It reads `gateway-url.txt` at startup and can
-also be pointed at a gateway from Settings, so it survives tunnel restarts.
+`gp-aviator-release.apk` (version code 7) is the older audit build from branch
+`fix/audit-findings` at `de8846f`.
 
-`gp-aviator-release-v0.1.1.apk` (version code 8) is the current-main build
-(v0.1.1 plus the merged operator-attestation work). Its gateway origin is baked
-in at build time and it has no runtime pointer refresh: it only keeps working
-while the gateway origin it was built with stays reachable. Install it only when
-you want the newest client code; both are signed with the same key, so version
-code 8 upgrades the older one.
+`gp-aviator-release-v0.1.1.apk` (version code 9) is the current-main build: v0.1.1
+plus the merged operator age-attestation path and the gateway pointer refresh.
+Both read `gateway-url.txt` at startup and can be pointed at a gateway from
+Settings, so a tunnel restart does not strand installed apps. They are signed
+with the same key, so version code 9 upgrades the older install.
 
 The gateway is an ephemeral Cloudflare HTTP/2 Quick Tunnel and can change when
 the tunnel or machine restarts. A published change to `gateway-url.txt` reaches

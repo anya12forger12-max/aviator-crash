@@ -1,2 +1,3 @@
-87e1ac82e0e5441a955bf5469f29aaee3fec320fbeb39f995a209fca85ccf9ec  gp-aviator-debug.apk
+4d968b83ec9b1904ac68e60fa18d4c916e29f84af92bfec44fa1bf003b272a1f  gp-aviator-release-v0.1.1.apk
 d588536aff04d0aad4be44539dae57630265a7629c0953becf9119b57c929677  gp-aviator-release.apk
+87e1ac82e0e5441a955bf5469f29aaee3fec320fbeb39f995a209fca85ccf9ec  gp-aviator-debug.apk
