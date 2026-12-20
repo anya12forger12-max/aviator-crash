@@ -1,11 +1,14 @@
-# GP Aviator APK
+# GP Aviator
 
-One app, one download.
+One app, one link: **https://anya12forger12-max.github.io/aviator-crash/**
 
-- Install page: https://anya12forger12-max.github.io/aviator-crash/
+That page is the single public entry point. It looks up the current game server
+and links to both the browser app and the Android APK download.
+
+- Web app: `<current gateway origin>/` (the page above resolves it)
 - Direct APK: https://raw.githubusercontent.com/anya12forger12-max/aviator-crash/apk-release/gp-aviator-release.apk
 - SHA-256 checksums: `SHA256SUMS.txt`
-- Current gateway URL: `gateway-url.txt` in this branch
+- Current gateway URL: `gateway-url.txt` in this branch (signed copy: `gateway-url.json`)
 
 `gp-aviator-release.apk` is the current signed release build (version code 9,
 from main: v0.1.1 plus the operator age-attestation path and the gateway pointer
