@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Aviator - Android app</title>
+  <title>Aviator</title>
   <style>
     :root { color-scheme: dark; --bg:#0b0d12; --card:#141823; --line:#232a3a; --text:#eef2f8; --muted:#9aa6bb; --primary:#ff7a1a; }
     * { box-sizing: border-box; }
@@ -14,15 +14,18 @@
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
     h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.02em; }
     .sub { margin: 0 0 22px; color: var(--muted); }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
     .cta { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 18px;
-           padding: 15px 20px; border-radius: 12px; color: #16100a;
-           background: linear-gradient(180deg, #ffb15c, var(--primary)); }
+           padding: 15px 20px; border-radius: 12px; border: 0; width: 100%; cursor: pointer; }
+    .cta.primary { color: #16100a; background: linear-gradient(180deg, #ffb15c, var(--primary)); }
+    .cta.secondary { color: var(--text); background: #1d2433; border: 1px solid var(--line); }
     .cta:active { transform: translateY(1px); }
-    .meta { margin-top: 14px; color: var(--muted); font-size: 13px; }
+    .cta[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+    .server { margin-top: 12px; color: var(--muted); font-size: 13px; min-height: 18px; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
            overflow-wrap: anywhere; color: var(--text); }
     h2 { font-size: 15px; margin: 24px 0 8px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-    ol { margin: 0; padding-left: 20px; color: var(--text); }
+    ol { margin: 0; padding-left: 20px; }
     li { margin: 6px 0; }
     .warn { border-left: 3px solid var(--primary); padding: 8px 12px; margin-top: 22px;
             background: #1b1a16; border-radius: 6px; color: var(--muted); font-size: 14px; }
@@ -32,27 +35,49 @@
 <main>
   <div class="card">
     <h1>Aviator</h1>
-    <p class="sub">Crash game for Android. One app, one download.</p>
-    <a class="cta" href="./gp-aviator-release.apk" download="gp-aviator.apk">Download the APK</a>
-    <p class="meta">
-      Signed release build &middot; SHA-256<br />
-      <code>8844f8e5a32d6032baf64000c051f9a8838d315348c57c920e3f059ca8533051</code>
-    </p>
+    <p class="sub">Free play-money crash game. Play in the browser or install the Android app - same account, same credits.</p>
 
-    <h2>Install</h2>
+    <div class="actions">
+      <button class="cta primary" id="play" aria-disabled="true" type="button">Play in the browser</button>
+      <a class="cta secondary" href="./gp-aviator-release.apk" download="gp-aviator.apk">Download the Android APK</a>
+    </div>
+    <p class="server" id="server">Looking up the current game server&hellip;</p>
+
+    <h2>Install the APK</h2>
     <ol>
-      <li>Tap the download button and open the file when it finishes.</li>
+      <li>Tap download and open the file when it finishes.</li>
       <li>If Android asks, allow installs from this browser (Settings &rarr; Special access &rarr; Install unknown apps).</li>
       <li>Open Aviator. It finds the current game server automatically at startup.</li>
     </ol>
 
+    <p class="server">
+      Signed release build &middot; SHA-256<br />
+      <code>8844f8e5a32d6032baf64000c051f9a8838d315348c57c920e3f059ca8533051</code>
+    </p>
+
     <div class="warn">
-      The server address is a temporary tunnel and can change; the app refreshes it
-      from the published pointer on every start, so no reinstall is needed. A URL
-      entered in Settings overrides it. Only install the APK from this page or the
-      official repository - it is the only copy signed with our certificate.
+      The game server runs behind a temporary tunnel, so its address changes; this
+      page always looks up the current one and the app refreshes it on every start.
+      Only install the APK from this page or the official repository - it is the
+      only copy signed with our certificate.
     </div>
   </div>
 </main>
+<script>
+  (async () => {
+    const play = document.getElementById("play");
+    const server = document.getElementById("server");
+    try {
+      const res = await fetch("./gateway-url.txt?ts=" + Date.now(), { cache: "no-store" });
+      const origin = (res.ok ? await res.text() : "").trim();
+      if (!/^https:\/\/[a-z0-9.-]+$/i.test(origin)) throw new Error("unexpected origin");
+      server.innerHTML = "Current game server: <code>" + origin + "</code>";
+      play.setAttribute("aria-disabled", "false");
+      play.addEventListener("click", () => { window.location.href = origin + "/"; });
+    } catch {
+      server.textContent = "The current game server could not be looked up; the APK still works and finds it on startup.";
+    }
+  })();
+</script>
 </body>
 </html>
